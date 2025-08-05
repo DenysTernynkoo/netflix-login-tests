@@ -1,0 +1,40 @@
+# Node modules
+node_modules/
+
+# Test results
+test-results/
+playwright-report/
+test-results.xml
+results.json
+
+# Screenshots and videos
+screenshots/
+videos/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# Coverage reports
+coverage/
+
+# Temporary files
+*.tmp
+*.temp
