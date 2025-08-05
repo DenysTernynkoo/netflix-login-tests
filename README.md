@@ -119,15 +119,26 @@ The project is configured for:
 - Azure DevOps
 - Other CI/CD platforms
 
-## 📝 Test Plan
+## 📝 Test Documentation
 
-Detailed test plan available in: [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md)
+### Detailed Test Cases
+Complete test case documentation: [`docs/DETAILED_TEST_CASES.md`](docs/DETAILED_TEST_CASES.md)
+
+**53 detailed test cases** with:
+- ✅ Step-by-step execution instructions
+- ✅ Expected results for each step
+- ✅ Test data specifications
+- ✅ Status tracking tables
+- ✅ Execution summary dashboard
+
+### Test Plan Overview
+High-level test plan: [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md)
 
 Includes:
-- 50+ test cases
 - Risk assessment
 - Success criteria
 - Execution strategy
+- Environment setup
 
 ## 🤝 Contributing
 
