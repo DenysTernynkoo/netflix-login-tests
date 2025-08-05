@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Login Selector Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .instruction {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .code {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 5px 0;
+        }
+        .result {
+            background: #e8f5e8;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        button {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #c40812;
+        }
+        #results {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Netflix Login Selector Finder</h1>
+        
+        <div class="instruction">
+            <h3>Instructions:</h3>
+            <ol>
+                <li>Open Netflix login page: <a href="https://www.netflix.com/ua-en/login" target="_blank">https://www.netflix.com/ua-en/login</a></li>
+                <li>Open browser Developer Tools (F12)</li>
+                <li>Go to Console tab</li>
+                <li>Copy and paste the JavaScript code below</li>
+                <li>Press Enter to run the selector finder</li>
+            </ol>
+        </div>
+
+        <h3>JavaScript Code to Run in Console:</h3>
+        <div class="code" id="jsCode">
+console.log("🎯 Netflix Login Selector Finder");
+console.log("================================");
+
+// Function to find elements and log their selectors
+function findSelectors() {
+    const results = {};
+    
+    // Email/Username field
+    const emailSelectors = [
+        'input[name="userLoginId"]',
+        'input[data-uia="login-field"]',
+        'input[type="email"]',
+        'input[type="text"]',
+        'input[placeholder*="email" i]',
+        'input[placeholder*="phone" i]',
+        '#id_userLoginId'
+    ];
+    
+    for (let selector of emailSelectors) {
+        const element = document.querySelector(selector);
+        if (element) {
+            results.email = selector;
+            console.log("✅ Email field found:", selector);
+            break;
+        }
+    }
+    
+    // Password field
+    const passwordSelectors = [
+        'input[name="password"]',
+        'input[data-uia="password-field"]',
+        'input[type="password"]',
+        '#id_password'
+    ];
+    
+    for (let selector of passwordSelectors) {
+        const element = document.querySelector(selector);
+        if (element) {
+            results.password = selector;
+            console.log("✅ Password field found:", selector);
+            break;
+        }
+    }
+    
+    // Sign In button
+    const buttonSelectors = [
+        'button[data-uia="login-submit-button"]',
+        'button[type="submit"]',
+        'input[type="submit"]',
+        'button:contains("Sign In")',
+        '.login-button',
+        '[data-uia*="submit"]'
+    ];
+    
+    for (let selector of buttonSelectors) {
+        const element = document.querySelector(selector);
+        if (element) {
+            results.signInButton = selector;
+            console.log("✅ Sign In button found:", selector);
+            break;
+        }
+    }
+    
+    // Remember me checkbox
+    const checkboxSelectors = [
+        'input[name="rememberMe"]',
+        'input[type="checkbox"]',
+        '[data-uia*="remember"]'
+    ];
+    
+    for (let selector of checkboxSelectors) {
+        const element = document.querySelector(selector);
+        if (element) {
+            results.rememberMe = selector;
+            console.log("✅ Remember me checkbox found:", selector);
+            break;
+        }
+    }
+    
+    // Error messages
+    const errorSelectors = [
+        '[data-uia*="error"]',
+        '.error-message',
+        '.input-error',
+        '[class*="error"]'
+    ];
+    
+    for (let selector of errorSelectors) {
+        const elements = document.querySelectorAll(selector);
+        if (elements.length > 0) {
+            results.errorMessage = selector;
+            console.log("✅ Error message container found:", selector);
+            break;
+        }
+    }
+    
+    // Netflix logo
+    const logoSelectors = [
+        '[data-uia="netflix-header-brand"]',
+        '.netflix-logo',
+        'a[href="/"]',
+        '[class*="logo"]'
+    ];
+    
+    for (let selector of logoSelectors) {
+        const element = document.querySelector(selector);
+        if (element) {
+            results.logo = selector;
+            console.log("✅ Netflix logo found:", selector);
+            break;
+        }
+    }
+    
+    // Need help link
+    const helpSelectors = [
+        'a:contains("Need help")',
+        '[data-uia*="help"]',
+        'a[href*="help"]'
+    ];
+    
+    for (let selector of helpSelectors) {
+        const element = document.querySelector(selector);
+        if (element) {
+            results.helpLink = selector;
+            console.log("✅ Need help link found:", selector);
+            break;
+        }
+    }
+    
+    console.log("================================");
+    console.log("📋 SUMMARY - Copy these selectors:");
+    console.log("================================");
+    console.log("const selectors = {");
+    for (let [key, value] of Object.entries(results)) {
+        console.log(`  ${key}: '${value}',`);
+    }
+    console.log("};");
+    
+    return results;
+}
+
+// Run the finder
+const foundSelectors = findSelectors();
+
+// Also inspect form structure
+console.log("\\n🔍 Form Structure Analysis:");
+const forms = document.querySelectorAll('form');
+forms.forEach((form, index) => {
+    console.log(`Form ${index + 1}:`, form);
+    console.log(`  - Action: ${form.action}`);
+    console.log(`  - Method: ${form.method}`);
+    console.log(`  - Data attributes:`, [...form.attributes].filter(attr => attr.name.startsWith('data-')));
+});
+        </div>
+
+        <button onclick="copyToClipboard()">📋 Copy JavaScript Code</button>
+        
+        <div class="instruction">
+            <h3>After Running the Script:</h3>
+            <ol>
+                <li>Check the console output for found selectors</li>
+                <li>Copy the selector summary from console</li>
+                <li>Update our test files with the correct selectors</li>
+                <li>If some selectors are not found, inspect elements manually</li>
+            </ol>
+        </div>
+
+        <h3>Manual Element Inspection:</h3>
+        <div class="instruction">
+            <p>If the script doesn't find all elements:</p>
+            <ol>
+                <li>Right-click on the element → "Inspect Element"</li>
+                <li>Look for unique attributes like <code>data-uia</code>, <code>name</code>, <code>id</code></li>
+                <li>Note the element structure and parent containers</li>
+                <li>Test selectors in console: <code>document.querySelector('your-selector')</code></li>
+            </ol>
+        </div>
+
+        <div id="results" class="result" style="display: none;">
+            <h3>Results will appear here after running the script</h3>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const code = document.getElementById('jsCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('JavaScript code copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>

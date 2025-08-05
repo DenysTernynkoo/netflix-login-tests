@@ -8,7 +8,12 @@
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
     "test:report": "playwright show-report",
-    "test:ui": "playwright test --ui"
+    "test:ui": "playwright test --ui",
+    "test:simple": "playwright test --config=playwright-simple.config.js",
+    "test:single": "playwright test --config=playwright-simple.config.js --project=chromium-debug --grep='logo'",
+    "setup:deps": "npx playwright install-deps",
+    "setup:browsers": "npx playwright install",
+    "verify:env": "npx playwright --version && node --version && npm --version"
   },
   "keywords": ["netflix", "login", "automation", "playwright", "testing"],
   "author": "",
